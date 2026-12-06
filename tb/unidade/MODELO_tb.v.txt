@@ -1,0 +1,37 @@
+// MODELO de testbench unitário autoverificável (Seção 2.1 da especificação).
+// Copie para tb/unidade/tb_<modulo>.v, troque o módulo testado e os casos.
+// O Makefile considera aprovado o testbench que imprime "TESTE OK" e nenhum "FALHOU".
+`timescale 1ns/1ps
+`default_nettype none
+`include "riscv_defs.vh"
+module tb_exemplo;
+    reg  [31:0] a, b;
+    reg  [3:0]  op;
+    wire [31:0] y;
+    integer erros = 0, testes = 0, i;
+
+    alu dut (.a(a), .b(b), .alu_op(op), .result(y));
+
+    task verifica(input [31:0] esperado, input [8*32-1:0] nome);
+        begin
+            #1 testes = testes + 1;
+            if (y !== esperado) begin
+                erros = erros + 1;
+                $display("ERRO %0s: a=%h b=%h op=%0d -> %h (esperado %h)", nome, a, b, op, y, esperado);
+            end
+        end
+    endtask
+
+    initial begin
+        // 1) casos dirigidos: bordas e pegadinhas
+        a = 32'hFFFFFFF9; b = 3; op = `ALU_SRA; verifica(32'hFFFFFFFF, "sra negativo");
+        // 2) casos aleatorios contra um modelo de referencia comportamental
+        for (i = 0; i < 1000; i = i + 1) begin
+            a = $urandom; b = $urandom; op = `ALU_SLT;
+            verifica(($signed(a) < $signed(b)) ? 32'd1 : 32'd0, "slt aleatorio");
+        end
+        if (erros == 0) $display("TESTE OK: tb_exemplo (%0d verificacoes)", testes);
+        else            $display("FALHOU: tb_exemplo (%0d de %0d)", erros, testes);
+        $finish;
+    end
+endmodule
