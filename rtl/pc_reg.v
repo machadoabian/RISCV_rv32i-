@@ -1,7 +1,7 @@
 // ============================================================================
 //  COMP0415 - Arquitetura de Computadores - UFS/DCOMP - 2026.2
 //  pc_reg.v -- ARQUIVO DO ALUNO (Passo 5)
-//  Nome: ______________________________   Matrícula: ________________
+//  Nome: Ábian Machado  Matrícula: 202500032413
 //  Interface OBRIGATÓRIA: não altere o nome do módulo nem as portas.
 // ============================================================================
 `default_nettype none
@@ -15,7 +15,14 @@ module pc_reg (
 );
     // TODO: reset síncrono em 0; atualiza na borda se en = 1.
     always @(posedge clk) begin
-        pc <= 32'd0;
+    if(rst)begin
+
+    pc <= 32'd0;
+       
+    end    
+    else if(en)
+    pc <= next_pc;
+       
     end
 endmodule
 `default_nettype wire
