@@ -18,6 +18,36 @@ module dmem (
 
     // TODO: leitura combinacional de mem[addr[12:2]]; escrita na borda apenas
     //       dos bytes com be[k] = 1.
-    assign rdata = 32'd0;
+    assign rdata = mem[addr[12:2]];
+
+    always@(posedge clk)begin 
+
+        if(we)begin 
+            //atualização de blocos de memória byte a byte
+                if(be[0])begin 
+                    
+                    mem[addr[12:2]][7:0] <= wdata[7:0];
+                    
+                end 
+                if(be[1])begin 
+                    
+                    mem[addr[12:2]][15:8] <= wdata[15:8];
+                    
+                end 
+                if(be[2])begin 
+                    
+                    mem[addr[12:2]][23:16] <= wdata[23:16];
+                    
+                end 
+                if(be[3] )begin 
+                    
+                    mem[addr[12:2]][31:24] <= wdata[31:24];
+                    
+                end 
+        end 
+
+    end 
+
+
 endmodule
 `default_nettype wire

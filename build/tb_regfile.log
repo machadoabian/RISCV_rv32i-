@@ -2,7 +2,7 @@ rtl/alu.v:9: warning: timescale for alu inherited from another file.
 rtl/riscv_defs.vh:9: ...: The inherited timescale is here.
 rtl/branch_unit.v:9: warning: timescale for branch_unit inherited from another file.
 rtl/riscv_defs.vh:9: ...: The inherited timescale is here.
-rtl/control.v:9: warning: timescale for control inherited from another file.
+rtl/control.v:14: warning: timescale for control inherited from another file.
 rtl/riscv_defs.vh:9: ...: The inherited timescale is here.
 rtl/dmem.v:9: warning: timescale for dmem inherited from another file.
 rtl/riscv_defs.vh:9: ...: The inherited timescale is here.
