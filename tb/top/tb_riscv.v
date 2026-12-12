@@ -101,29 +101,29 @@ module tb_riscv;
             ij = $signed({{11{w[31]}}, w[31], w[19:12], w[20], w[30:21], 1'b0});
             desmontar = "<inválida>";
             case (op)
-            `OP_LUI:   desmontar = $sformatf("lui x%0d, 0x%0h", rd, w[31:12]);
-            `OP_AUIPC: desmontar = $sformatf("auipc x%0d, 0x%0h", rd, w[31:12]);
-            `OP_JAL:   desmontar = $sformatf("jal x%0d, %0d", rd, ij);
-            `OP_JALR:  if (f3 == 0) desmontar = $sformatf("jalr x%0d, %0d(x%0d)", rd, ii, rs1);
+            `OP_LUI:   $sformat(desmontar, "lui x%0d, 0x%0h", rd, w[31:12]);
+            `OP_AUIPC: $sformat(desmontar, "auipc x%0d, 0x%0h", rd, w[31:12]);
+            `OP_JAL:   $sformat(desmontar, "jal x%0d, %0d", rd, ij);
+            `OP_JALR:  if (f3 == 0) $sformat(desmontar, "jalr x%0d, %0d(x%0d)", rd, ii, rs1);
             `OP_BRANCH: begin
                 case (f3)
                     0: nm = "beq"; 1: nm = "bne"; 4: nm = "blt"; 5: nm = "bge";
                     6: nm = "bltu"; 7: nm = "bgeu"; default: nm = "";
                 endcase
-                if (nm != "") desmontar = $sformatf("%0s x%0d, x%0d, %0d", nm, rs1, rs2, ib);
+                if (nm != "") $sformat(desmontar, "%0s x%0d, x%0d, %0d", nm, rs1, rs2, ib);
             end
             `OP_LOAD: begin
                 case (f3)
                     0: nm = "lb"; 1: nm = "lh"; 2: nm = "lw"; 4: nm = "lbu"; 5: nm = "lhu";
                     default: nm = "";
                 endcase
-                if (nm != "") desmontar = $sformatf("%0s x%0d, %0d(x%0d)", nm, rd, ii, rs1);
+                if (nm != "") $sformat(desmontar, "%0s x%0d, %0d(x%0d)", nm, rd, ii, rs1);
             end
             `OP_STORE: begin
                 case (f3)
                     0: nm = "sb"; 1: nm = "sh"; 2: nm = "sw"; default: nm = "";
                 endcase
-                if (nm != "") desmontar = $sformatf("%0s x%0d, %0d(x%0d)", nm, rs2, is, rs1);
+                if (nm != "") $sformat(desmontar, "%0s x%0d, %0d(x%0d)", nm, rs2, is, rs1);
             end
             `OP_IMM: begin
                 case (f3)
@@ -134,7 +134,7 @@ module tb_riscv;
                     default: nm = "";
                 endcase
                 if (f3 == 1 || f3 == 5) ii = rs2;          // shamt = instr[24:20]
-                if (nm != "") desmontar = $sformatf("%0s x%0d, x%0d, %0d", nm, rd, rs1, ii);
+                if (nm != "") $sformat(desmontar, "%0s x%0d, x%0d, %0d", nm, rd, rs1, ii);
             end
             `OP_R: begin
                 nm = "";
@@ -145,7 +145,7 @@ module tb_riscv;
                     endcase
                 else if (f7 == 7'b0100000 && f3 == 0) nm = "sub";
                 else if (f7 == 7'b0100000 && f3 == 5) nm = "sra";
-                if (nm != "") desmontar = $sformatf("%0s x%0d, x%0d, x%0d", nm, rd, rs1, rs2);
+                if (nm != "") $sformat(desmontar, "%0s x%0d, x%0d, x%0d", nm, rd, rs1, rs2);
             end
             `OP_FENCE:  if (f3 == 0) desmontar = "fence";
             `OP_SYSTEM: if (w == `INSTR_ECALL) desmontar = "ecall";
