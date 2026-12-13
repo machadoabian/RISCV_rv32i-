@@ -5,6 +5,8 @@
 **Disciplina:** COMP0415 – Arquitetura de Computadores (UFS/DCOMP, 2026.2) – Prof. Calebe
 **Simulador:** Icarus Verilog version 12.0 (devel) (s20150603-1539-g2693dd32b)
 **Ambiente:** Windows + Git Bash (bash, make, grep, timeout)
+**Github** Link do Github: https://github.com/machadoabian/RISCV_rv32i-.git
+
 
 ## Como executar
 
