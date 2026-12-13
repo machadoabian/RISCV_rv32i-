@@ -1,8 +1,8 @@
 // ============================================================================
 //  COMP0415 - Arquitetura de Computadores - UFS/DCOMP - 2026.2
 //  dmem.v -- ARQUIVO DO ALUNO (Passo 7)
-//  Nome: ______________________________   Matrícula: ________________
-//  Interface OBRIGATÓRIA: não altere o nome do módulo nem as portas.
+//  Nome: Ábian Machado  Matrícula: 202500032413
+// 
 // ============================================================================
 `default_nettype none
 `include "riscv_defs.vh"
